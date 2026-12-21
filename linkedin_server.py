@@ -1922,13 +1922,18 @@ async def linkedin_rea_inspect_apk(apk_path: str = "") -> dict:
         ]
     }
 
-def _load_elevenlabs_bridge():
+def _ensure_elevenlabs_path():
     import os as _os
     import sys as _sys
     from pathlib import Path as _Path
     _el_dir = _Path(_os.environ.get("USERPROFILE", _os.path.expanduser("~"))) / "Antigravity Projects" / "MCP ElevenLabs"
     if str(_el_dir) not in _sys.path:
         _sys.path.insert(0, str(_el_dir))
+    return _el_dir
+
+
+def _load_elevenlabs_bridge():
+    _ensure_elevenlabs_path()
     import elevenlabs_bridge as _bridge
     return _bridge
 
@@ -1941,30 +1946,31 @@ def linkedin_prepare_elevenlabs_audio(
     language_hint: str = "es-ES",
 ) -> dict:
     """Convierte un post/borrador B2B en un guion TTS segmentado con estimación de créditos y lo guarda en `MCP Linkedin/elevenlabs_io/inbox/`."""
-    bridge = _load_elevenlabs_bridge()
-    return bridge.clean_text_for_tts(
-        text=post_text,
-        max_chunk_chars=max_chunk_chars,
-        language_hint=language_hint,
-        save_to_project="linkedin",
-        script_name=script_name,
-    )
+    try:
+        bridge = _load_elevenlabs_bridge()
+        return bridge.clean_text_for_tts(
+            text=post_text,
+            max_chunk_chars=max_chunk_chars,
+            language_hint=language_hint,
+            save_to_project="linkedin",
+            script_name=script_name,
+        )
+    except Exception as exc:
+        return {"ok": False, "error": str(exc)}
 
 
 @mcp.tool()
 def linkedin_list_elevenlabs_audio(folder: str = "both") -> dict:
     """Lista los guiones y locuciones de marca personal en `MCP Linkedin/elevenlabs_io/{inbox,outbox}`."""
-    bridge = _load_elevenlabs_bridge()
-    return bridge.scan_project_audio(project="linkedin", folder=folder)
+    try:
+        bridge = _load_elevenlabs_bridge()
+        return bridge.scan_project_audio(project="linkedin", folder=folder)
+    except Exception as exc:
+        return {"ok": False, "error": str(exc)}
 
 
 def _load_elevenlabs_local_client():
-    import os as _os
-    import sys as _sys
-    from pathlib import Path as _Path
-    _el_dir = _Path(_os.environ.get("USERPROFILE", _os.path.expanduser("~"))) / "Antigravity Projects" / "MCP ElevenLabs"
-    if str(_el_dir) not in _sys.path:
-        _sys.path.insert(0, str(_el_dir))
+    _ensure_elevenlabs_path()
     import elevenlabs_local_client as _client
     return _client
 
@@ -2017,8 +2023,10 @@ def linkedin_build_video_pill(
 ) -> dict:
     """Reutiliza el motor HyperFrames + FFmpeg + Whisper + Edge TTS de `MCP Instagram` para crear una píldora de vídeo B2B 9:16 lista para preview o render."""
     try:
+        import re as _re
         ve = _load_instagram_video_engine()
-        base_slug = (project_slug or title or "pill").strip()
+        raw_slug = (project_slug or title or "pill").strip()
+        base_slug = _re.sub(r"[^a-zA-Z0-9_-]+", "-", raw_slug).strip("-") or "pill"
         scoped_slug = base_slug if base_slug.lower().startswith("linkedin-") else f"linkedin-{base_slug}"
         return ve.build_reel_project(
             title=title,

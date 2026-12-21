@@ -1,6 +1,6 @@
 # Guía Operativa de Uso: Servidor FastMCP LinkedIn (v1.3.0) de Jesús Moronta
 
-Esta guía establece el manual operativo, la arquitectura de ingeniería y los casos de uso prácticos para las **42 herramientas** integradas en el servidor FastMCP [`linkedin_server.py`](file:///c:/Users/solari21.SOLARI21PC/Antigravity%20Projects/MCP%20Linkedin/linkedin_server.py). 
+Esta guía establece el manual operativo, la arquitectura de ingeniería y los casos de uso prácticos para las **42 herramientas** integradas en el servidor FastMCP [`linkedin_server.py`](./linkedin_server.py). 
 
 El ecosistema combina la **automatización de navegador en vivo más segura y sigilosa** (vía Brave Browser CDP pasivo, Playwright e inyección multilínea en Tiptap) con la **suite de inteligencia editorial, copywriting estratégico y heurística anti-detección de IA** inspirada en el benchmark de Jake Schincariol ([`linkedin-agent-skill`](https://github.com/Jakeschincariol/linkedin-agent-skill)).
 
@@ -44,7 +44,7 @@ El siguiente diagrama de flujo describe la secuencia cronológica de operaciones
 
 | # | Herramienta FastMCP | Propósito Operativo | Prompt de Ejemplo en Antigravity | Resultado Clave Obtenido |
 |:---:|:---|:---|:---|:---|
-| **01** | `linkedin_create_post` | Publicar posts enriquecidos con texto multilínea, imagen HD opcional y primer comentario con enlaces. | *"Crea un post sobre la nueva versión 1.1.0 del MCP con la imagen infografia_mcp_linkedin.png y el enlace en el primer comentario."* | Publica en el feed, gestiona la subida de imagen con `expect_file_chooser()`, inyecta el primer comentario y devuelve la URL del post. |
+| **01** | `linkedin_create_post` | Publicar posts enriquecidos con texto multilínea, imagen HD opcional y primer comentario con enlaces. | *"Crea un post sobre la nueva versión 1.3.0 del MCP con la imagen infografia_mcp_linkedin.png y el enlace en el primer comentario."* | Publica en el feed, gestiona la subida de imagen con `expect_file_chooser()`, inyecta el primer comentario y devuelve la URL del post. |
 | **02** | `linkedin_add_comment` | Publicar comentarios con párrafos nativos `<p>` en Tiptap y validación estricta de autoría. | *"Comenta en mi publicación reciente felicitando por el avance técnico."* | Inyección multilínea nativa con `Input.insertText`, comprobación semántica de autoría (`verify_author`) para evitar posteo cruzado en hilos ajenos. |
 | **03** | `linkedin_get_recent_posts` | Extraer las publicaciones recientes del perfil con métricas de impresiones y engagement. | *"Tráeme mis últimos 5 posts publicados con sus impresiones y enlaces."* | Lista estructurada de posts con textos, enlaces permanentes directos (`/feed/update/...`) y contadores de impresiones. |
 | **04** | `linkedin_check_session` | Verificar la salud de la sesión activa y validez de cookies persistentes. | *"Comprueba si mi sesión de LinkedIn está activa y lista."* | Diagnóstico JSON con estado de autenticación, presencia de `li_at` y conectividad con la plataforma. |

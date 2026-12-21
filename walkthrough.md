@@ -94,3 +94,36 @@ flowchart TD
   - `linkedin_render_video_pill` (render MP4 `1080×1920` con `hyperframes lint` y certificación REA `reel_video`).
 - Verificación real (`MCP ElevenLabs/tests/test_cross_project_local_media.py`, Python 3.14): **5/5 PASS en 24.267 s** incluyendo render MP4 real `rea_certified=True` y ruta negativa controlada.
 - Árbitro Adversarial Transversal: **2 rondas → `APROBADO`**.
+
+---
+
+## Publicación en GitHub y Release Oficial `v1.3.0` (2026-12-21)
+- **Versión y empaquetado**: Bump de `pyproject.toml` a `1.3.0`, AST limpio en `linkedin_server.py` (`0 undefined references`) y compilación de `dist/mcp_linkedin-1.3.0-py3-none-any.whl` y `dist/mcp_linkedin-1.3.0.tar.gz`.
+- **Documentación sincronizada (paridad bilingüe)**:
+  - `README.md` y `README_EN.md`: catálogo ampliado de 37 a **42 herramientas** (nueva Sección H), tabla comparativa, comando `pip install`, bloque de Roadmap `v1.3.0` y créditos.
+  - `GUIA_USO.md`: actualizado a `v1.3.0` (Bloque 8, herramientas 38–42).
+  - `TODO.md`: sección `Versión 1.3.0 - Completado` y backlog movido a `Versión 1.4.0`.
+  - `elevenlabs_io/README.md` versionado; `.gitignore` excluye artefactos temporales en `elevenlabs_io/{inbox,outbox}/*`.
+- **GitHub & CI/CD**:
+  - Commit `91fc52d` en `origin/main`.
+  - Workflow `Build & Release Package Distribution` ([run 50918696854](https://github.com/solari21/mcp-linkedin/actions/runs/50918696854)): **success** — tag y Release `v1.3.0` publicados y sincronizados localmente (`git fetch --tags`).
+  - Tablero **Projects V2 #2** actualizado con `v1.3.0: Audio ElevenLabs, Edge TTS Local, Píldoras de Vídeo 9:16 y SDK MCP 2.x (42 tools)` en `Done`.
+
+---
+
+## Auditoría del Árbitro Adversarial — v1.3.0 (Gauntlet Loop)
+
+### Registro de Objeciones (Ronda 1 — RECHAZADO → Subsanado)
+| Ronda | Componente / Archivo | Objeción del Árbitro | Corrección Aplicada | Estado |
+| :---: | :--- | :--- | :--- | :---: |
+| 1 | `linkedin_server.py:1936-1958` | Sin `try/except` en `linkedin_prepare_elevenlabs_audio` y `linkedin_list_elevenlabs_audio` | Envueltos ambos cuerpos en `try ... except Exception as exc: return {"ok": False, "error": str(exc)}` | Resuelto |
+| 1 | `README.md:26,67` · `README_EN.md:25,66` | Conteos residuales de `37` herramientas | Actualizados los 4 textos a `42` | Resuelto |
+| 1 | `GUIA_USO.md:3,47` | Enlace absoluto con usuario hardcodeado (Regla II.15) y mención `1.1.0` | Cambiado a `./linkedin_server.py` y `1.3.0` | Resuelto |
+| 1 | `TODO.md:108` · `README_EN.md:64` | `linkedin_rea_check_preflight` erróneo y `(Lifecycle Lifecycle)` duplicado | Corregido a `linkedin_passive_preflight` y `(Lifecycle)` | Resuelto |
+| 1 | `elevenlabs_io/` | MP3 residual de smoke test y ausencia de `.gitkeep` | Eliminado `smoke_linkedin_b2b.mp3` y creados/trackeados `inbox/.gitkeep` y `outbox/.gitkeep` | Resuelto |
+| 1 | `linkedin_server.py:1925-1969,2021` | Helper duplicado y `project_slug` sin sanear | Extraído `_ensure_elevenlabs_path()` y saneado `base_slug` con regex antes del prefijo `linkedin-` | Resuelto |
+| 1 | Working tree git | `task.md` y `walkthrough.md` sin commitear tras `91fc52d` | Commiteados y pusheados junto con los fixes y binarios `dist/` recompilados | Resuelto |
+
+### Evidencias Post-Corrección
+- AST (`verify_ast_clean.py`): **9/9 módulos PASS** (`0 undefined references`).
+- Suite real (`scratch/verify_v130_real.py`): **15/15 PASS, 0 FAIL** (incluyendo `prepare`, `list`, `list` error guard, `generate_voice_local` MP3 33696 B hardlinkeado, `render_video_pill` ruta negativa, `slug_sanitization_rule`, `humanize`, `detect_ai`, `dwell_time`, `passive_preflight`, wheel metadata `1.3.0`).

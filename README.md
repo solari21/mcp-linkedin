@@ -23,7 +23,7 @@
 A diferencia de otros scripts de automatización opacos, **MCP LinkedIn** incorpora una filosofía estricta de **Human-in-the-Loop (HITL)** con salvaguardas obligatorias en dos fases (`confirm=True`) para acciones críticas, emulación de cadencia humana y un Plan B interactivo que permite resolver retos de seguridad sin pérdida de foco.
 
 > [!TIP]
-> **Manual Operativo Completo**: Para consultar la guía detallada de comandos, prompts recomendados, arquitectura y flujos de trabajo semanales para las 37 herramientas, consulta la **[Guía Operativa de Uso (GUIA_USO.md)](./GUIA_USO.md)**.
+> **Manual Operativo Completo**: Para consultar la guía detallada de comandos, prompts recomendados, arquitectura y flujos de trabajo semanales para las 42 herramientas, consulta la **[Guía Operativa de Uso (GUIA_USO.md)](./GUIA_USO.md)**.
 
 ---
 
@@ -64,7 +64,7 @@ A diferencia de la secuencia temporal de publicación, la arquitectura de **MCP 
 
 ## 🔄 Diagrama de Flujo Operativo (Ciclo de Vida End-to-End)
 
-El siguiente diagrama de flujo ilustra la secuencia temporal y el ciclo de vida completo de una publicación, orquestando las **37 herramientas** desde la ideación inicial hasta la monitorización post-publicación:
+El siguiente diagrama de flujo ilustra la secuencia temporal y el ciclo de vida completo de una publicación, orquestando las **42 herramientas** desde la ideación inicial hasta la monitorización post-publicación:
 
 <p align="center">
   <img src="assets/diagrama_flujo_mcp_linkedin.png?v=1.1.0" alt="Diagrama de Flujo Operativo MCP LinkedIn" width="850">

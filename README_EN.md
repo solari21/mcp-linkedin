@@ -22,7 +22,7 @@
 Unlike opaque automation scripts, **MCP LinkedIn** adheres to a strict **Human-in-the-Loop (HITL)** philosophy featuring mandatory two-phase safeguards (`confirm=True`) for destructive or sensitive operations, human cadence emulation, and an interactive Plan B that resolves security challenges without focus-stealing or intrusive windows.
 
 > [!TIP]
-> **Complete Operational Manual**: For in-depth command usage, recommended prompts, architecture breakdowns, and weekly workflows across all 37 tools, explore the **[Operational Usage Guide (GUIA_USO.md)](./GUIA_USO.md)**.
+> **Complete Operational Manual**: For in-depth command usage, recommended prompts, architecture breakdowns, and weekly workflows across all 42 tools, explore the **[Operational Usage Guide (GUIA_USO.md)](./GUIA_USO.md)**.
 
 ---
 
@@ -61,9 +61,9 @@ Unlike the sequential lifecycle of publishing, the architecture of **MCP LinkedI
 
 ---
 
-## 🔄 End-to-End Operational Flow (Lifecycle Lifecycle)
+## 🔄 End-to-End Operational Flow (Lifecycle)
 
-The following flowchart outlines the complete operational sequence and lifecycle of a post, coordinating all **37 tools** from initial ideation through post-publication monitoring:
+The following flowchart outlines the complete operational sequence and lifecycle of a post, coordinating all **42 tools** from initial ideation through post-publication monitoring:
 
 <p align="center">
   <img src="assets/diagrama_flujo_mcp_linkedin.png?v=1.1.0" alt="MCP LinkedIn End-to-End Operational Flowchart" width="850">

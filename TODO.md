@@ -105,7 +105,7 @@ Lista de tareas, funcionalidades activas y backlog evolutivo para el servidor **
 - [x] **Sinergia B: Diagnóstico Pasivo Pre-Vuelo y Auditoría Silenciosa de Sesión**:
   - [x] Auditoría atómica de cookies (`li_at`, `JSESSIONID`, `bcookie`, `bscookie`, `li_rm`) en `< 0.05 s` por WebSocket CDP (`linkedin_preflight.py`).
   - [x] Verificación de sesión sin evaluar JavaScript en el contexto del sitio, inmune a bucles de redirección `HTTP 302` y cabeceras `Clear-Site-Data: "storage"`.
-  - [x] Nueva herramienta MCP `linkedin_rea_check_preflight` para inspección de seguridad previa a envíos o publicaciones.
+  - [x] Nueva herramienta MCP `linkedin_passive_preflight` para inspección de seguridad previa a envíos o publicaciones.
 
 - [x] **Sinergia C: Mapeo e Ingeniería Inversa de la Arquitectura Móvil Android**:
   - [x] Mapeo de especificaciones oficiales de la aplicación `com.linkedin.android` (`linkedin_mobile_api.py`).

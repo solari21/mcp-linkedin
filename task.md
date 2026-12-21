@@ -84,3 +84,18 @@ Integrar en el proyecto `MCP Linkedin` las capacidades de ingeniería inversa, t
   - [x] Verificadas en `MCP ElevenLabs/tests/test_cross_project_local_media.py` (TTS 0 € + build + render MP4 real `rea_certified=True`, Python 3.14)
   - [x] Auditadas por Árbitro Adversarial transversal (2 rondas -> **APROBADO**)
   - [x] Documentación actualizada (`README.md`, `README_EN.md`, `task.md`, `walkthrough.md`)
+
+- [x] **Publicación y Release Oficial v1.3.0 en GitHub (2026-12-21)**
+  - [x] Bump `pyproject.toml` a `1.3.0` y compilación `dist/mcp_linkedin-1.3.0-{py3-none-any.whl,tar.gz}`
+  - [x] Documentación sincronizada con paridad bilingüe (`README.md`, `README_EN.md`, `GUIA_USO.md`, `TODO.md`, `elevenlabs_io/README.md`) a 42 herramientas
+  - [x] `.gitignore` actualizado para excluir artefactos generados en `elevenlabs_io/{inbox,outbox}/*`
+  - [x] Commit `91fc52d` pusheado a `origin/main`, Release y tag `v1.3.0` creados por `Build & Release Package Distribution` (`success`) y traídos con `git fetch --tags`
+  - [x] Tarjeta `v1.3.0` añadida a `Done` en GitHub Projects V2 #2 (`PVTI_lAHOAy6bO84Bm6r6zhTpH60`)
+
+### Auditoría Adversarial v1.3.0 (Ronda 1 → Correcciones)
+- [x] `linkedin_server.py`: extraído `_ensure_elevenlabs_path()`, añadidos `try/except` en `linkedin_prepare_elevenlabs_audio` y `linkedin_list_elevenlabs_audio`, saneado `project_slug` con regex en `linkedin_build_video_pill`
+- [x] `README.md` y `README_EN.md`: corregidos conteos residuales `37`→`42` y `(Lifecycle Lifecycle)`→`(Lifecycle)`
+- [x] `GUIA_USO.md`: enlace relativo `./linkedin_server.py` (Regla II.15) y versión de ejemplo `1.1.0`→`1.3.0`
+- [x] `TODO.md`: corregido `linkedin_rea_check_preflight`→`linkedin_passive_preflight`
+- [x] `elevenlabs_io/`: eliminado `smoke_linkedin_b2b.mp3` residual y creados `inbox/.gitkeep` y `outbox/.gitkeep`
+- [x] Recompilados `dist/mcp_linkedin-1.3.0-*`, AST `9/9 PASS` y suite real `15/15 PASS`
