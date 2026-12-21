@@ -127,3 +127,10 @@ flowchart TD
 ### Evidencias Post-Corrección
 - AST (`verify_ast_clean.py`): **9/9 módulos PASS** (`0 undefined references`).
 - Suite real (`scratch/verify_v130_real.py`): **15/15 PASS, 0 FAIL** (incluyendo `prepare`, `list`, `list` error guard, `generate_voice_local` MP3 33696 B hardlinkeado, `render_video_pill` ruta negativa, `slug_sanitization_rule`, `humanize`, `detect_ai`, `dwell_time`, `passive_preflight`, wheel metadata `1.3.0`).
+
+---
+
+## Actualización de Diagramas Editoriales v1.3.0 (42 Tools) y Créditos ElevenLabs MCP (2026-12-22)
+- **Arquitectura** (`assets/infografia_mcp_linkedin.{svg,png}`): regenerada con `diagram-design` (Taste Gate **100/100**, 0 errores, 0 warnings) mostrando 5 capas, SDK MCP 2.x dual, Voyager/REA/Dwell Time, puente ElevenLabs/Edge TTS/HyperFrames 9:16 y **8 bloques funcionales = 42 herramientas** (`22.063 B` SVG, `439.954 B` PNG 2x).
+- **Flujo operativo** (`assets/diagrama_flujo_mcp_linkedin.{svg,png}`): regenerado con `diagram-design` (Taste Gate **100/100**, 0 errores, 0 warnings) incluyendo `analyze_dwell_time`, `prepare_elevenlabs_audio`, `generate_voice_local`, `build_video_pill`, `render_video_pill`, `passive_preflight`, `voyager_get_*`, `list_elevenlabs_audio` y `rea_inspect_apk` (`27.507 B` SVG, `423.940 B` PNG 2x).
+- **Créditos**: añadidos enlaces oficiales a **[ElevenLabs MCP](https://github.com/elevenlabs/elevenlabs-mcp)** y **[edge-tts](https://github.com/rany2/edge-tts)** en `README.md` y `README_EN.md`, además de cache-buster `?v=1.3.0` en `README.md`, `README_EN.md` y `GUIA_USO.md`.

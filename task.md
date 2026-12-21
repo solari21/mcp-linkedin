@@ -99,3 +99,8 @@ Integrar en el proyecto `MCP Linkedin` las capacidades de ingeniería inversa, t
 - [x] `TODO.md`: corregido `linkedin_rea_check_preflight`→`linkedin_passive_preflight`
 - [x] `elevenlabs_io/`: eliminado `smoke_linkedin_b2b.mp3` residual y creados `inbox/.gitkeep` y `outbox/.gitkeep`
 - [x] Recompilados `dist/mcp_linkedin-1.3.0-*`, AST `9/9 PASS` y suite real `15/15 PASS`
+
+- [x] **Diagramas v1.3.0 (42 tools) y Créditos ElevenLabs MCP / edge-tts (2026-12-22)**
+  - [x] Regenerados `assets/infografia_mcp_linkedin.{svg,png}` (5 capas, 8 bloques = 42 tools) y `assets/diagrama_flujo_mcp_linkedin.{svg,png}` con `diagram-design` (Taste Gate **100/100**, 0 errores)
+  - [x] Actualizadas referencias `?v=1.3.0` y `alt` en `README.md`, `README_EN.md` y `GUIA_USO.md`
+  - [x] Añadidos créditos oficiales de `elevenlabs/elevenlabs-mcp` y `rany2/edge-tts` en `README.md` y `README_EN.md`

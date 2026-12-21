@@ -56,7 +56,7 @@ Several experimental LinkedIn MCP implementations exist across the open-source e
 Unlike the sequential lifecycle of publishing, the architecture of **MCP LinkedIn** is a decoupled 5-layer system cleanly separating client interfaces, control orchestration, heuristic intelligence engines, cookie state persistence, and browser automation:
 
 <p align="center">
-  <img src="assets/infografia_mcp_linkedin.png?v=1.1.0" alt="FastMCP LinkedIn Server Architecture v1.1.0" width="850">
+  <img src="assets/infografia_mcp_linkedin.png?v=1.3.0" alt="FastMCP LinkedIn Server Architecture v1.3.0 (42 tools)" width="850">
 </p>
 
 ---
@@ -66,7 +66,7 @@ Unlike the sequential lifecycle of publishing, the architecture of **MCP LinkedI
 The following flowchart outlines the complete operational sequence and lifecycle of a post, coordinating all **42 tools** from initial ideation through post-publication monitoring:
 
 <p align="center">
-  <img src="assets/diagrama_flujo_mcp_linkedin.png?v=1.1.0" alt="MCP LinkedIn End-to-End Operational Flowchart" width="850">
+  <img src="assets/diagrama_flujo_mcp_linkedin.png?v=1.3.0" alt="MCP LinkedIn End-to-End Operational Flowchart v1.3.0 (42 tools)" width="850">
 </p>
 
 ---
@@ -363,6 +363,8 @@ This project builds upon and honors the contributions of the open-source communi
 * **[@Elias Biondo (eliasbiondo)](https://github.com/eliasbiondo/linkedin-mcp-server)**: For foundational ideas on modular profile data extraction.
 * **[FastMCP](https://github.com/jlowin/fastmcp)**: For providing the most ergonomic and rapid Python framework for building MCP servers.
 * **[Playwright](https://playwright.dev/)**: For delivering the most robust and modern web automation engine in the ecosystem.
+* **[ElevenLabs MCP](https://github.com/elevenlabs/elevenlabs-mcp)**: For the official ElevenLabs MCP server and audio/TTS integration conventions powering the `elevenlabs_io/` bridge (`linkedin_prepare_elevenlabs_audio`, `linkedin_list_elevenlabs_audio`).
+* **[edge-tts](https://github.com/rany2/edge-tts)**: For the free local neural TTS engine reused by `linkedin_generate_voice_local` (via `MCP ElevenLabs`).
 
 ---
 

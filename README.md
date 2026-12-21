@@ -57,7 +57,7 @@ Actualmente existen implementaciones experimentales de MCP para LinkedIn en el e
 A diferencia de la secuencia temporal de publicación, la arquitectura de **MCP LinkedIn** es un modelo modular desacoplado en 5 capas que separa limpiamente las interfaces de cliente, la lógica de control, los motores heurísticos de inteligencia, la persistencia de cookies y la interacción en el navegador:
 
 <p align="center">
-  <img src="assets/infografia_mcp_linkedin.png?v=1.1.0" alt="Arquitectura del Servidor FastMCP LinkedIn v1.1.0" width="850">
+  <img src="assets/infografia_mcp_linkedin.png?v=1.3.0" alt="Arquitectura del Servidor FastMCP LinkedIn v1.3.0 (42 herramientas)" width="850">
 </p>
 
 ---
@@ -67,7 +67,7 @@ A diferencia de la secuencia temporal de publicación, la arquitectura de **MCP 
 El siguiente diagrama de flujo ilustra la secuencia temporal y el ciclo de vida completo de una publicación, orquestando las **42 herramientas** desde la ideación inicial hasta la monitorización post-publicación:
 
 <p align="center">
-  <img src="assets/diagrama_flujo_mcp_linkedin.png?v=1.1.0" alt="Diagrama de Flujo Operativo MCP LinkedIn" width="850">
+  <img src="assets/diagrama_flujo_mcp_linkedin.png?v=1.3.0" alt="Diagrama de Flujo Operativo MCP LinkedIn v1.3.0 (42 herramientas)" width="850">
 </p>
 
 ---
@@ -364,6 +364,8 @@ Este proyecto se apoya y rinde tributo a las aportaciones técnicas y metodológ
 * **[@Elias Biondo (eliasbiondo)](https://github.com/eliasbiondo/linkedin-mcp-server)**: Por las ideas fundacionales sobre extracción modular de datos de perfiles.
 * **[FastMCP](https://github.com/jlowin/fastmcp)**: Por proveer el framework Python más ergonómico y rápido para construir servidores MCP.
 * **[Playwright](https://playwright.dev/)**: Por ofrecer el motor de automatización web más robusto y moderno del ecosistema.
+* **[ElevenLabs MCP](https://github.com/elevenlabs/elevenlabs-mcp)**: Por el servidor MCP oficial de ElevenLabs y las convenciones de integración de audio/TTS sobre las que se apoya el puente `elevenlabs_io/` (`linkedin_prepare_elevenlabs_audio`, `linkedin_list_elevenlabs_audio`).
+* **[edge-tts](https://github.com/rany2/edge-tts)**: Por el motor gratuito de síntesis neural local reutilizado en `linkedin_generate_voice_local` (vía `MCP ElevenLabs`).
 
 ---
 

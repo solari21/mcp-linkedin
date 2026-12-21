@@ -9,7 +9,7 @@ El ecosistema combina la **automatización de navegador en vivo más segura y si
 ## 🏗️ Arquitectura del Sistema
 
 <p align="center">
-  <img src="assets/infografia_mcp_linkedin.png?v=1.1.0" alt="Arquitectura del Servidor FastMCP LinkedIn v1.1.0" width="850">
+  <img src="assets/infografia_mcp_linkedin.png?v=1.3.0" alt="Arquitectura del Servidor FastMCP LinkedIn v1.3.0 (42 herramientas)" width="850">
 </p>
 
 A nivel de ingeniería, **MCP LinkedIn** se organiza en un modelo arquitectónico de 5 capas desacopladas que segregan las interfaces cliente, la orquestación FastMCP, los motores heurísticos de inteligencia con sus datasets en disco, el subsistema de automatización pasiva y la plataforma destino.
@@ -21,7 +21,7 @@ A nivel de ingeniería, **MCP LinkedIn** se organiza en un modelo arquitectónic
 El siguiente diagrama de flujo describe la secuencia cronológica de operaciones desde la concepción del contenido hasta el triaje posterior a la publicación, garantizando el cumplimiento de las salvaguardas anti-IA y Human-in-the-Loop:
 
 <p align="center">
-  <img src="assets/diagrama_flujo_mcp_linkedin.png?v=1.1.0" alt="Diagrama de Flujo Operativo MCP LinkedIn" width="850">
+  <img src="assets/diagrama_flujo_mcp_linkedin.png?v=1.3.0" alt="Diagrama de Flujo Operativo MCP LinkedIn v1.3.0 (42 herramientas)" width="850">
 </p>
 
 ---
