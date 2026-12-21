@@ -73,3 +73,14 @@ Integrar en el proyecto `MCP Linkedin` las capacidades de ingeniería inversa, t
 - Paquetes compilados v1.2.0 en `dist/`.
 - Documentación completa sincronizada (`README.md`, `README_EN.md`, `walkthrough.md`, `task.md`).
 - Resumen final de auditoría del árbitro adversarial con balance de rondas.
+
+- [x] **Integración Auditoría Ofensiva `strix-security-audit` (2026-12-02)**
+  - [x] Registrada skill global bajo demanda (`strix-security-audit`) sin dependencia de Docker Desktop en Windows
+  - [x] Flujo dual pre-release: análisis local (`verify_ast_clean.py`, `uvx bandit`/`pip-audit`, `Obscura`/`REA`) + Strix completo opcional en GitHub Actions (`ubuntu-latest`)
+
+
+- [x] **Integración Capa Gratuita Local (Edge TTS) y Píldoras HyperFrames 9:16 (2026-12-21)**
+  - [x] Añadidas `linkedin_generate_voice_local`, `linkedin_build_video_pill` (prefijo `linkedin-*`) y `linkedin_render_video_pill` en `linkedin_server.py`
+  - [x] Verificadas en `MCP ElevenLabs/tests/test_cross_project_local_media.py` (TTS 0 € + build + render MP4 real `rea_certified=True`, Python 3.14)
+  - [x] Auditadas por Árbitro Adversarial transversal (2 rondas -> **APROBADO**)
+  - [x] Documentación actualizada (`README.md`, `README_EN.md`, `task.md`, `walkthrough.md`)

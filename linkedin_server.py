@@ -13,7 +13,10 @@ from pathlib import Path
 
 from playwright.async_api import async_playwright
 
-from mcp.server.fastmcp import FastMCP
+try:
+    from mcp.server.mcpserver import MCPServer as FastMCP
+except (ImportError, ModuleNotFoundError):
+    from mcp.server.fastmcp import FastMCP
 
 # Asegurar resolución de módulos locales de MCP Linkedin
 
@@ -1918,6 +1921,142 @@ async def linkedin_rea_inspect_apk(apk_path: str = "") -> dict:
             "decode_android_resources: extracción de configuraciones de red XML"
         ]
     }
+
+def _load_elevenlabs_bridge():
+    import os as _os
+    import sys as _sys
+    from pathlib import Path as _Path
+    _el_dir = _Path(_os.environ.get("USERPROFILE", _os.path.expanduser("~"))) / "Antigravity Projects" / "MCP ElevenLabs"
+    if str(_el_dir) not in _sys.path:
+        _sys.path.insert(0, str(_el_dir))
+    import elevenlabs_bridge as _bridge
+    return _bridge
+
+
+@mcp.tool()
+def linkedin_prepare_elevenlabs_audio(
+    post_text: str,
+    script_name: str = "linkedin_post_audio.json",
+    max_chunk_chars: int = 1200,
+    language_hint: str = "es-ES",
+) -> dict:
+    """Convierte un post/borrador B2B en un guion TTS segmentado con estimación de créditos y lo guarda en `MCP Linkedin/elevenlabs_io/inbox/`."""
+    bridge = _load_elevenlabs_bridge()
+    return bridge.clean_text_for_tts(
+        text=post_text,
+        max_chunk_chars=max_chunk_chars,
+        language_hint=language_hint,
+        save_to_project="linkedin",
+        script_name=script_name,
+    )
+
+
+@mcp.tool()
+def linkedin_list_elevenlabs_audio(folder: str = "both") -> dict:
+    """Lista los guiones y locuciones de marca personal en `MCP Linkedin/elevenlabs_io/{inbox,outbox}`."""
+    bridge = _load_elevenlabs_bridge()
+    return bridge.scan_project_audio(project="linkedin", folder=folder)
+
+
+def _load_elevenlabs_local_client():
+    import os as _os
+    import sys as _sys
+    from pathlib import Path as _Path
+    _el_dir = _Path(_os.environ.get("USERPROFILE", _os.path.expanduser("~"))) / "Antigravity Projects" / "MCP ElevenLabs"
+    if str(_el_dir) not in _sys.path:
+        _sys.path.insert(0, str(_el_dir))
+    import elevenlabs_local_client as _client
+    return _client
+
+
+def _load_instagram_video_engine():
+    import os as _os
+    import sys as _sys
+    from pathlib import Path as _Path
+    _ig_dir = _Path(_os.environ.get("USERPROFILE", _os.path.expanduser("~"))) / "Antigravity Projects" / "MCP Instagram"
+    if str(_ig_dir) not in _sys.path:
+        _sys.path.insert(0, str(_ig_dir))
+    from engine import video_engine as _ve
+    return _ve
+
+
+@mcp.tool()
+def linkedin_generate_voice_local(
+    post_text: str,
+    voice: str = "es-ES-AlvaroNeural",
+    rate: str = "+0%",
+    pitch: str = "+0Hz",
+    output_filename: str = "",
+) -> dict:
+    """Genera una locución B2B gratuita (0€) con Edge TTS vía `MCP ElevenLabs` y la exporta a `MCP Linkedin/elevenlabs_io/outbox/`."""
+    try:
+        client = _load_elevenlabs_local_client()
+        return client.call_local_tts(
+            text=post_text,
+            voice=voice,
+            rate=rate,
+            pitch=pitch,
+            output_filename=output_filename,
+            export_to_project="linkedin",
+        )
+    except Exception as exc:
+        return {"ok": False, "error": str(exc)}
+
+
+@mcp.tool()
+def linkedin_build_video_pill(
+    title: str,
+    script_text: str = "",
+    audio_path: str = "",
+    hook_text: str = "",
+    badge: str = "LINKEDIN B2B",
+    cta_text: str = "¿Qué opinas? Te leo",
+    voice: str = "es-ES-AlvaroNeural",
+    whisper_model: str = "base",
+    project_slug: str = "",
+) -> dict:
+    """Reutiliza el motor HyperFrames + FFmpeg + Whisper + Edge TTS de `MCP Instagram` para crear una píldora de vídeo B2B 9:16 lista para preview o render."""
+    try:
+        ve = _load_instagram_video_engine()
+        base_slug = (project_slug or title or "pill").strip()
+        scoped_slug = base_slug if base_slug.lower().startswith("linkedin-") else f"linkedin-{base_slug}"
+        return ve.build_reel_project(
+            title=title,
+            script_text=script_text,
+            audio_path=audio_path or None,
+            hook_text=hook_text or None,
+            badge=badge,
+            cta_text=cta_text,
+            voice=voice,
+            whisper_model=whisper_model,
+            language="es",
+            project_slug=scoped_slug,
+        )
+    except Exception as exc:
+        return {"ok": False, "error": str(exc)}
+
+
+@mcp.tool()
+def linkedin_render_video_pill(
+    project_dir: str,
+    output_mp4: str = "",
+    fps: int = 30,
+    quality: str = "standard",
+    run_lint: bool = True,
+) -> dict:
+    """Renderiza a MP4 1080×1920 una píldora de vídeo B2B creada con `linkedin_build_video_pill`."""
+    try:
+        ve = _load_instagram_video_engine()
+        return ve.render_reel_project(
+            project_dir=project_dir,
+            output_mp4=output_mp4 or None,
+            fps=fps,
+            quality=quality,
+            run_lint=run_lint,
+        )
+    except Exception as exc:
+        return {"ok": False, "error": str(exc)}
+
 
 def main():
     """Punto de entrada de consola para iniciar el servidor MCP."""

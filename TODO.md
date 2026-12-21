@@ -130,7 +130,26 @@ Lista de tareas, funcionalidades activas y backlog evolutivo para el servidor **
 
 ---
 
-## 🔮 Versión 1.3.0 (Próximas Funcionalidades / Backlog)
+## 🚀 Versión 1.3.0 (Audio ElevenLabs, Edge TTS Local, Píldoras de Vídeo 9:16 y SDK MCP 2.x - Completado)
+
+- [x] **Puente de Audio ElevenLabs (`elevenlabs_io`)**:
+  - [x] `linkedin_prepare_elevenlabs_audio`: conversión de posts B2B en guiones TTS segmentados con estimación de créditos en `elevenlabs_io/inbox/`.
+  - [x] `linkedin_list_elevenlabs_audio`: inventario de guiones y locuciones en `elevenlabs_io/{inbox,outbox}`.
+  - [x] Documentación operativa de estructura puente en `elevenlabs_io/README.md`.
+
+- [x] **Capa Gratuita Local (Edge TTS) y Píldoras de Vídeo HyperFrames 9:16**:
+  - [x] `linkedin_generate_voice_local`: locución B2B gratuita (0 €) reutilizando `MCP ElevenLabs/elevenlabs_local_client.py` con control de `voice`, `rate` y `pitch`.
+  - [x] `linkedin_build_video_pill`: proyecto HyperFrames 9:16 con subtítulos palabra a palabra (Whisper) y prefijo anti-colisión `linkedin-*` reutilizando `MCP Instagram/engine/video_engine.py`.
+  - [x] `linkedin_render_video_pill`: renderizado MP4 `1080×1920` con validación `hyperframes lint` y auditoría REA (`asset_type="reel_video"`).
+
+- [x] **Blindaje SDK MCP 2.x y Auditoría Pre-Release**:
+  - [x] Cabecera dual `mcp.server.mcpserver.MCPServer` / `mcp.server.fastmcp.FastMCP` en `linkedin_server.py`.
+  - [x] Integración de `strix-security-audit` (flujo dual sin Docker local + Strix opcional en GitHub Actions `ubuntu-latest`).
+  - [x] Catálogo expandido de 37 a 42 herramientas operativas y paquetes binarios `v1.3.0` en `dist/`.
+
+---
+
+## 🔮 Versión 1.4.0 (Próximas Funcionalidades / Backlog)
 
 - [ ] **Encuestas Interactivas (Polls)**:
   - [ ] Herramienta para crear encuestas con opciones múltiples y duración configurable.

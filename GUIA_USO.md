@@ -1,6 +1,6 @@
-# Guía Operativa de Uso: Servidor FastMCP LinkedIn (v1.2.0) de Jesús Moronta
+# Guía Operativa de Uso: Servidor FastMCP LinkedIn (v1.3.0) de Jesús Moronta
 
-Esta guía establece el manual operativo, la arquitectura de ingeniería y los casos de uso prácticos para las **37 herramientas** integradas en el servidor FastMCP [`linkedin_server.py`](file:///c:/Users/solari21.SOLARI21PC/Antigravity%20Projects/MCP%20Linkedin/linkedin_server.py). 
+Esta guía establece el manual operativo, la arquitectura de ingeniería y los casos de uso prácticos para las **42 herramientas** integradas en el servidor FastMCP [`linkedin_server.py`](file:///c:/Users/solari21.SOLARI21PC/Antigravity%20Projects/MCP%20Linkedin/linkedin_server.py). 
 
 El ecosistema combina la **automatización de navegador en vivo más segura y sigilosa** (vía Brave Browser CDP pasivo, Playwright e inyección multilínea en Tiptap) con la **suite de inteligencia editorial, copywriting estratégico y heurística anti-detección de IA** inspirada en el benchmark de Jake Schincariol ([`linkedin-agent-skill`](https://github.com/Jakeschincariol/linkedin-agent-skill)).
 
@@ -38,7 +38,7 @@ El siguiente diagrama de flujo describe la secuencia cronológica de operaciones
 
 ---
 
-## 📋 Catálogo Completo de Herramientas FastMCP (37 Herramientas)
+## 📋 Catálogo Completo de Herramientas FastMCP (42 Herramientas)
 
 ### Bloque 1: Publicación y Distribución de Contenido (5 Herramientas)
 
@@ -121,6 +121,16 @@ El siguiente diagrama de flujo describe la secuencia cronológica de operaciones
 | **35** | `linkedin_voyager_get_feed` | Extraer publicaciones del feed directamente desde `/voyager/api/feed/dash/updates`. | *"Consulta los 10 posts más recientes del feed global mediante Voyager."* | Lista de posts normalizados con texto, autor, URNs y contadores de likes/comentarios sin interactuar con el scroll visual de la página. |
 | **36** | `linkedin_analyze_dwell_time` | Analizar un post contra las señales de telemetría algorítmica y Dwell Time de LinkedIn. | *"Analiza el Dwell Time proyectado y la visibilidad antes del pliegue de este borrador."* | Tiempo de lectura en segundos, categoría algorítmica (MICRO_DWELL, QUALIFIED_IMPRESSION, HIGH_ENGAGEMENT), puntuación DTPI (0-100), probabilidad de expansión 'Ver más' y recomendaciones. |
 | **37** | `linkedin_rea_inspect_apk` | Realizar ingeniería inversa sobre el APK oficial de LinkedIn Android (`com.linkedin.android`). | *"Inspecciona la arquitectura de cliente móvil nativo o analiza este APK descargado."* | Mapeo de rutas Rest.li 2.0 móviles, cabeceras de firma `X-Li-User-Agent`, o recuento empírico de dex, librerías `.so` y manifiesto binario AXML sin datos inventados. |
+
+### Bloque 8: Audio ElevenLabs, Capa Local Edge TTS y Píldoras de Vídeo HyperFrames 9:16 (5 Herramientas)
+
+| # | Herramienta FastMCP | Propósito Operativo | Prompt de Ejemplo en Antigravity | Resultado Clave Obtenido |
+|:---:|:---|:---|:---|:---|
+| **38** | `linkedin_prepare_elevenlabs_audio` | Convertir un post o borrador B2B en un guion TTS segmentado con estimación de créditos. | *"Prepara el guion de audio ElevenLabs para este post B2B."* | JSON segmentado y guardado en `elevenlabs_io/inbox/` listo para síntesis en ElevenLabs. |
+| **39** | `linkedin_list_elevenlabs_audio` | Listar los guiones y locuciones en `elevenlabs_io/{inbox,outbox}`. | *"Lista mis guiones y audios de LinkedIn disponibles."* | Inventario de archivos de entrada/salida con rutas y estado. |
+| **40** | `linkedin_generate_voice_local` | Generar locución B2B gratuita (0 €) con Edge TTS vía `MCP ElevenLabs`. | *"Genera una locución gratuita en español para este post de LinkedIn."* | MP3 exportado a `elevenlabs_io/outbox/` con control de voz, velocidad (`rate`) y tono (`pitch`). |
+| **41** | `linkedin_build_video_pill` | Crear proyecto de píldora de vídeo B2B 9:16 con subtítulos palabra a palabra (HyperFrames + Whisper). | *"Crea una píldora de vídeo 9:16 para LinkedIn con este guion."* | Proyecto HyperFrames scaffolded con prefijo anti-colisión `linkedin-*`. |
+| **42** | `linkedin_render_video_pill` | Renderizar a MP4 `1080×1920` una píldora de vídeo B2B con validación `hyperframes lint` y auditoría REA. | *"Renderiza la píldora de vídeo que acabas de crear."* | Vídeo MP4 `1080×1920` validado con auditoría `reel_video` lista para publicar. |
 
 ---
 

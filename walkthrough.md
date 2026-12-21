@@ -71,3 +71,26 @@ flowchart TD
 - [x] **C5 (Métricas Empíricas de Dwell Time)**: Certificado con umbrales de 1.0s, 1.5s y 4.0s, DTPI y visibilidad de corte fold.
 - [x] **C6 (Auditoría AST Limpia)**: Certificado con 10/10 archivos pasando `verify_ast_clean.py` con 0 NameError.
 - [x] **C7 (Paridad Bilingüe y Exit Gate)**: Certificado con paridad total en `README.md`, `README_EN.md` y `GUIA_USO.md`.
+
+
+---
+
+## Actualización y Blindaje Post-Migración: SDK MCP 2.x (31/10/2026)
+- **Cabecera Dual FastMCP 2.x**: En `linkedin_server.py` se implementó `try: from mcp.server.mcpserver import MCPServer as FastMCP except (ImportError, ModuleNotFoundError): from mcp.server.fastmcp import FastMCP` e inyección de `sys.path` dinámico.
+
+---
+
+## Integración `strix-security-audit` (Pre-Release Sin Docker Local) — 2026-12-02
+- Vinculada la skill global `strix-security-audit` como fase de auditoría de seguridad previa a releases (`github-plus`).
+- Sin dependencia de Docker Desktop en local: en Windows se ejecuta auditoría estática/dinámica ligera (`verify_ast_clean.py`, `Obscura`, `REA`) y Strix completo queda reservado para runners Linux en GitHub Actions (`ubuntu-latest`).
+
+
+---
+
+## Integración Capa Gratuita Local (Edge TTS) y Píldoras HyperFrames 9:16 — 2026-12-21
+- Añadidas 3 herramientas en `linkedin_server.py` sin duplicar código (vía `MCP ElevenLabs/elevenlabs_local_client.py` y `MCP Instagram/engine/video_engine.py`):
+  - `linkedin_generate_voice_local` (`pitch`, `rate`, `export_to_project="linkedin"`).
+  - `linkedin_build_video_pill` (prefijo anti-colisión `linkedin-*`, `try/except`).
+  - `linkedin_render_video_pill` (render MP4 `1080×1920` con `hyperframes lint` y certificación REA `reel_video`).
+- Verificación real (`MCP ElevenLabs/tests/test_cross_project_local_media.py`, Python 3.14): **5/5 PASS en 24.267 s** incluyendo render MP4 real `rea_certified=True` y ruta negativa controlada.
+- Árbitro Adversarial Transversal: **2 rondas → `APROBADO`**.

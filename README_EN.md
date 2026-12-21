@@ -32,7 +32,7 @@ Several experimental LinkedIn MCP implementations exist across the open-source e
 
 | Feature / Capability | `stickerdaniel/linkedin-mcp` | `eliasbiondo/linkedin-mcp` | 🚀 **MCP LinkedIn (This Project)** |
 |---|:---:|:---:|:---:|
-| **Available Tools** | 4 | 5 | **37 full-featured tools** |
+| **Available Tools** | 4 | 5 | **42 full-featured tools** |
 | **Rich Media Publishing (Images)** | ❌ Text only | ❌ Unavailable | ✅ **Native HD upload (`expect_file_chooser`)** |
 | **Automatic First Comment** | ❌ No | ❌ No | ✅ **Automated injection for organic reach** |
 | **Full 3-Dots Menu Control** | ❌ No | ❌ No | ✅ **Feature, Save, Embed `<iframe>`, Edit, Delete** |
@@ -71,7 +71,7 @@ The following flowchart outlines the complete operational sequence and lifecycle
 
 ---
 
-## 🛠️ Complete Tools Catalog (37 Tools)
+## 🛠️ Complete Tools Catalog (42 Tools)
 
 ### A. Publishing and Content Distribution
 * `linkedin_create_post`: Publishes professional posts with formatting, hashtags, optional high-definition image upload, automatic first-comment injection with external links, and optional `clean_previous_tests=True` parameter for pre-flight deduplication and purging of orphaned test posts.
@@ -124,6 +124,14 @@ The following flowchart outlines the complete operational sequence and lifecycle
 * `linkedin_analyze_dwell_time`: Evaluates text against LinkedIn's empirical telemetry signals (REA Synergy D). Computes estimated human reading time (seconds), algorithmic tier (MICRO_DWELL <1.0s, QUALIFIED_IMPRESSION >=1.5s, HIGH_ENGAGEMENT >=4.0s), DTPI score (0 to 100), 'See More' expand click propensity (FeedExpandContent) across fold cutoffs (140 chars mobile, 210 chars desktop), and actionable recommendations.
 * `linkedin_rea_inspect_apk`: Reverse engineers the official LinkedIn Android APK (`com.linkedin.android`) (REA Synergy C). Maps native mobile client architecture, high-speed Rest.li 2.0 endpoints, and signature headers. Empirically inspects APK packages by parsing the binary AXML manifest, native `.so` libraries, `.dex` classes count, and declared components with zero dummy data.
 
+### H. ElevenLabs Audio, Free Local Edge TTS & HyperFrames 9:16 Video Pills
+Modular zero-duplication integration reusing `MCP ElevenLabs` (`elevenlabs_bridge.py`, `elevenlabs_local_client.py`) and `MCP Instagram` (`engine/video_engine.py`):
+* `linkedin_prepare_elevenlabs_audio`: Converts a B2B post or draft into a segmented TTS script with credit estimation and saves it to `elevenlabs_io/inbox/`.
+* `linkedin_list_elevenlabs_audio`: Lists personal-brand scripts and voiceovers available inside `elevenlabs_io/{inbox,outbox}`.
+* `linkedin_generate_voice_local`: Generates a free B2B voiceover (€0) using Edge TTS (`es-ES-AlvaroNeural` or custom voice, with `rate` and `pitch` control) via `MCP ElevenLabs` and exports it to `elevenlabs_io/outbox/`.
+* `linkedin_build_video_pill`: Reuses HyperFrames + FFmpeg + Whisper + Edge TTS to scaffold a vertical 9:16 B2B video pill project with word-level captions (auto-prefixed `linkedin-*` to prevent collisions).
+* `linkedin_render_video_pill`: Renders a `1080×1920` MP4 from a project created with `linkedin_build_video_pill`, including `hyperframes lint` validation and REA `reel_video` audit.
+
 ---
 
 ## 📦 Installation & Setup
@@ -156,7 +164,7 @@ chmod +x install.sh
 pip install -e .
 
 # Or direct install of pre-built release wheel:
-pip install dist/mcp_linkedin-1.2.0-py3-none-any.whl
+pip install dist/mcp_linkedin-1.3.0-py3-none-any.whl
 
 # Install Playwright browser drivers:
 playwright install chromium
@@ -312,6 +320,14 @@ Current status and upcoming milestones (also tracked on the interactive Kanban b
 - [x] **Silent WebSocket CDP Priority (Rule II.32)**: Voyager tools query the API through the direct WebSocket connection to the active Brave tab (`/devtools/page/<id>`), eliminating concurrent Chromium collisions and preventing `li_at` revocation.
 - [x] **Expanded 37 Tools Catalog**: Inclusion of 5 new tools in Section G and official packaging in `dist/` (`mcp_linkedin-1.2.0-py3-none-any.whl`).
 
+### ✅ Implemented (v1.3.0 - ElevenLabs Audio, Local Edge TTS, 9:16 Video Pills & MCP SDK 2.x)
+- [x] **ElevenLabs Audio Bridge (`elevenlabs_io`)**: `linkedin_prepare_elevenlabs_audio` and `linkedin_list_elevenlabs_audio` to segment B2B posts into TTS scripts with credit estimation and manage `inbox/` & `outbox/`.
+- [x] **Free Local Voiceover Layer (Edge TTS)**: `linkedin_generate_voice_local` reuses `MCP ElevenLabs/elevenlabs_local_client.py` to generate free (€0) B2B voiceovers with `voice`, `rate`, and `pitch` controls.
+- [x] **HyperFrames 9:16 B2B Video Pills**: `linkedin_build_video_pill` (collision-safe `linkedin-*` slug prefix and word-level Whisper captions) and `linkedin_render_video_pill` (`1080×1920` MP4, `hyperframes lint`, and REA `reel_video` audit) reusing `MCP Instagram/engine/video_engine.py`.
+- [x] **Dual FastMCP / MCP SDK 2.x Compatibility**: Resilient import header (`mcp.server.mcpserver.MCPServer` with fallback to `mcp.server.fastmcp.FastMCP`) in `linkedin_server.py`.
+- [x] **Pre-Release `strix-security-audit` Workflow**: Local static/dynamic security audit without requiring Docker Desktop on Windows (`verify_ast_clean.py`, Obscura, REA) plus optional Strix run in GitHub Actions (`ubuntu-latest`).
+- [x] **Expanded 42 Tools Catalog**: Inclusion of 5 new tools in Section H and official packaging in `dist/` (`mcp_linkedin-1.3.0-py3-none-any.whl`).
+
 ### 🛡️ Production Engineering Lessons & DOM Selectors in 2026
 1. **Phantom Inputs on `/login`**: LinkedIn injects hidden fields in the DOM for autofill and WebAuthn with 0 dimensions (`visible: false`). Forcing the `:visible` pseudo-selector (`input[type="email"]:visible`, `input[type="password"]:visible`) prevents Playwright `TimeoutError`.
 2. **SSO vs. Form Button Collisions**: The "Sign in with Microsoft" button contains the string "Sign in". Submissions must be dispatched via `Enter` on the password input (`press("Enter")`) or strict role matching (`name="Sign in", exact=True`).
@@ -340,7 +356,7 @@ Current status and upcoming milestones (also tracked on the interactive Kanban b
 
 This project builds upon and honors the contributions of the open-source community:
 
-* **[Jesús Moronta](https://github.com/solari21)**: Overall FastMCP architecture, engineering integration, passive Brave CDP automation with zero focus theft, Tiptap multiline injection, 37-tool suite, and ongoing development.
+* **[Jesús Moronta](https://github.com/solari21)**: Overall FastMCP architecture, engineering integration, passive Brave CDP automation with zero focus theft, Tiptap multiline injection, 42-tool suite, and ongoing development.
 * **[Jake Schincariol](https://github.com/Jakeschincariol)** ([opusjake.ai](https://opusjake.ai)): Creator of the **[linkedin-agent-skill](https://github.com/Jakeschincariol/linkedin-agent-skill)** repository and benchmark, from which the anti-AI heuristic engines (`humanize` and `detect`), 21 hook formulas (`hooks.json`), 100-point profile rubric (`rubric.json`), vertical 4:5 PDF carousel guidelines, and inbox/reply triage rules were adapted and integrated.
 * **[morluto/rea](https://github.com/morluto/rea)** (Reverse Engineer Anything): For the methodological framework, reverse engineering, and passive inspection capabilities that inspired the transition to a resilient hybrid architecture: direct Voyager Rest.li private API extraction, silent pre-flight CDP diagnostics, official `com.linkedin.android` mobile routing specifications, and native binary AXML decoding.
 * **[@Daniel Sticker (stickerdaniel)](https://github.com/stickerdaniel/linkedin-mcp-server)**: For early messaging concepts and initial MCP LinkedIn exploration.
@@ -353,3 +369,4 @@ This project builds upon and honors the contributions of the open-source communi
 ## 📄 License
 
 Distributed under the **MIT** License. See [LICENSE](./LICENSE) for full details.
+

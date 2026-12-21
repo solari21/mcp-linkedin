@@ -26,6 +26,10 @@ ENV/
 *.log
 scratch/
 temp_interactive/
+elevenlabs_io/inbox/*
+elevenlabs_io/outbox/*
+!elevenlabs_io/inbox/.gitkeep
+!elevenlabs_io/outbox/.gitkeep
 
 # Sistema Operativo
 .DS_Store

@@ -33,7 +33,7 @@ Actualmente existen implementaciones experimentales de MCP para LinkedIn en el e
 
 | Característica / Capacidad | `stickerdaniel/linkedin-mcp` | `eliasbiondo/linkedin-mcp` | 🚀 **MCP LinkedIn (Este Proyecto)** |
 |---|:---:|:---:|:---:|
-| **Herramientas Disponibles** | 4 | 5 | **37 herramientas completas** |
+| **Herramientas Disponibles** | 4 | 5 | **42 herramientas completas** |
 | **Publicación Enriquecida con Imágenes** | ❌ Solo texto | ❌ No disponible | ✅ **Subida nativa HD (`expect_file_chooser`)** |
 | **Primer Comentario Automático** | ❌ No | ❌ No | ✅ **Inyección automática para alcance orgánico** |
 | **Control Total del Menú de 3 Puntos** | ❌ No | ❌ No | ✅ **Destacar, Guardar, Embed `<iframe>`, Editar, Borrar** |
@@ -72,7 +72,7 @@ El siguiente diagrama de flujo ilustra la secuencia temporal y el ciclo de vida 
 
 ---
 
-## 🛠️ Catálogo Completo de Herramientas (37 Herramientas)
+## 🛠️ Catálogo Completo de Herramientas (42 Herramientas)
 
 ### A. Publicación y Distribución de Contenido
 * `linkedin_create_post`: Crea publicaciones profesionales con formato, hashtags, imagen opcional en alta definición, publicación automática del primer comentario con enlaces y parámetro opcional `clean_previous_tests=True` para purga y deduplicación pre-flight de publicaciones previas de prueba.
@@ -125,6 +125,14 @@ El siguiente diagrama de flujo ilustra la secuencia temporal y el ciclo de vida 
 * `linkedin_analyze_dwell_time`: Analiza un texto contra las señales empíricas de telemetría de LinkedIn (Sinergia D REA). Calcula el tiempo estimado de lectura (segundos), la categoría algorítmica (MICRO_DWELL <1.0s, QUALIFIED_IMPRESSION >=1.5s, HIGH_ENGAGEMENT >=4.0s), el índice DTPI (0 a 100), la probabilidad de clic en 'Ver más' (FeedExpandContent) según corte del pliegue (140 car móvil, 210 car escritorio) y recomendaciones accionables.
 * `linkedin_rea_inspect_apk`: Realiza ingeniería inversa sobre el APK oficial de LinkedIn (`com.linkedin.android`) (Sinergia C REA). Mapea la arquitectura de cliente móvil nativo, rutas Rest.li 2.0 de alta velocidad y cabeceras de firma. Analiza empíricamente paquetes APK extrayendo el manifiesto binario AXML, bibliotecas nativas, recuento de clases `.dex` y componentes reales sin datos ficticios.
 
+### H. Audio ElevenLabs, Capa Gratuita Local (Edge TTS) y Píldoras de Vídeo HyperFrames 9:16
+Integración modular sin duplicar dependencias reutilizando `MCP ElevenLabs` (`elevenlabs_bridge.py`, `elevenlabs_local_client.py`) y `MCP Instagram` (`engine/video_engine.py`):
+* `linkedin_prepare_elevenlabs_audio`: Convierte un post o borrador B2B en un guion TTS segmentado con estimación de créditos y lo guarda en `elevenlabs_io/inbox/`.
+* `linkedin_list_elevenlabs_audio`: Lista los guiones y locuciones de marca personal disponibles en `elevenlabs_io/{inbox,outbox}`.
+* `linkedin_generate_voice_local`: Genera una locución B2B gratuita (0 €) con Edge TTS (`es-ES-AlvaroNeural` u otra voz, con control de `rate` y `pitch`) vía `MCP ElevenLabs` y la exporta a `elevenlabs_io/outbox/`.
+* `linkedin_build_video_pill`: Reutiliza HyperFrames + FFmpeg + Whisper + Edge TTS para generar un proyecto de píldora de vídeo B2B vertical 9:16 con subtítulos palabra a palabra (prefijo anti-colisión `linkedin-*`).
+* `linkedin_render_video_pill`: Renderiza a MP4 `1080×1920` una píldora de vídeo B2B creada con `linkedin_build_video_pill`, con validación `hyperframes lint` y auditoría REA (`asset_type="reel_video"`).
+
 ---
 
 ## 📦 Instalación y Puesta en Marcha
@@ -157,7 +165,7 @@ chmod +x install.sh
 pip install -e .
 
 # O instalación directa del paquete precompilado:
-pip install dist/mcp_linkedin-1.2.0-py3-none-any.whl
+pip install dist/mcp_linkedin-1.3.0-py3-none-any.whl
 
 # Instalar los navegadores de Playwright:
 playwright install chromium
@@ -313,6 +321,14 @@ Estado actual del proyecto y próximas funcionalidades planificadas (disponible 
 - [x] **Priorización Silenciosa WebSocket CDP (Regla II.32)**: Las herramientas Voyager consultan la API a través del WebSocket directo de la pestaña activa en Brave (`/devtools/page/<id>`), eliminando la colisión por lanzamiento de Chromium concurrente y previniendo la revocación de `li_at`.
 - [x] **Catálogo Expandido a 37 Herramientas**: Incorporación de 5 nuevas herramientas en la Sección G y empaquetado oficial en `dist/` (`mcp_linkedin-1.2.0-py3-none-any.whl`).
 
+### ✅ Implementado (v1.3.0 - Audio ElevenLabs, Edge TTS Local, Píldoras de Vídeo 9:16 y SDK MCP 2.x)
+- [x] **Puente de Audio ElevenLabs (`elevenlabs_io`)**: Herramientas `linkedin_prepare_elevenlabs_audio` y `linkedin_list_elevenlabs_audio` para segmentar posts B2B en guiones TTS con estimación de créditos y gestionar `inbox/` y `outbox/`.
+- [x] **Capa Gratuita Local de Locución (Edge TTS)**: `linkedin_generate_voice_local` reutiliza `MCP ElevenLabs/elevenlabs_local_client.py` para generar locuciones B2B gratuitas (0 €) con control de `voice`, `rate` y `pitch`.
+- [x] **Píldoras de Vídeo B2B HyperFrames 9:16**: `linkedin_build_video_pill` (prefijo anti-colisión `linkedin-*`, subtítulos palabra a palabra con Whisper) y `linkedin_render_video_pill` (MP4 `1080×1920`, `hyperframes lint` y auditoría REA `reel_video`) reutilizando `MCP Instagram/engine/video_engine.py`.
+- [x] **Compatibilidad Dual FastMCP / MCP SDK 2.x**: Cabecera de importación resiliente (`mcp.server.mcpserver.MCPServer` con fallback a `mcp.server.fastmcp.FastMCP`) en `linkedin_server.py`.
+- [x] **Flujo Pre-Release `strix-security-audit`**: Auditoría de seguridad estática/dinámica local sin dependencia de Docker Desktop en Windows (`verify_ast_clean.py`, Obscura, REA) y soporte opcional de Strix en GitHub Actions (`ubuntu-latest`).
+- [x] **Catálogo Expandido a 42 Herramientas**: Incorporación de 5 nuevas herramientas en la Sección H y empaquetado oficial en `dist/` (`mcp_linkedin-1.3.0-py3-none-any.whl`).
+
 ### 🛡️ Lecciones de Ingeniería y Selectores DOM en 2026
 1. **Inputs Fantasma en `/login`**: LinkedIn inyecta campos ocultos en el DOM para autocompletado y WebAuthn con dimensiones 0 (`visible: false`). Se requiere forzar el pseudoselector `:visible` (`input[type="email"]:visible`, `input[type="password"]:visible`) para evitar `TimeoutError` en Playwright.
 2. **Colisión de Botones SSO vs. Formulario**: El botón "Iniciar sesión con Microsoft" contiene el texto "Iniciar sesión". El envío debe realizarse mediante `Enter` en el input de contraseña (`press("Enter")`) o con coincidencia exacta de rol (`name="Iniciar sesión", exact=True`).
@@ -341,7 +357,7 @@ Estado actual del proyecto y próximas funcionalidades planificadas (disponible 
 
 Este proyecto se apoya y rinde tributo a las aportaciones técnicas y metodológicas de la comunidad open-source:
 
-* **[Jesús Moronta](https://github.com/solari21)**: Arquitectura global del ecosistema FastMCP, integración de ingeniería, automatización pasiva en Brave CDP sin robo de foco, inyección multilínea Tiptap, suite de 37 herramientas y desarrollo del proyecto.
+* **[Jesús Moronta](https://github.com/solari21)**: Arquitectura global del ecosistema FastMCP, integración de ingeniería, automatización pasiva en Brave CDP sin robo de foco, inyección multilínea Tiptap, suite de 42 herramientas y desarrollo del proyecto.
 * **[Jake Schincariol](https://github.com/Jakeschincariol)** ([opusjake.ai](https://opusjake.ai)): Creador del repositorio y benchmark **[linkedin-agent-skill](https://github.com/Jakeschincariol/linkedin-agent-skill)**, del cual se han adaptado e integrado los motores de heurística anti-detección de IA (`humanize` y `detect`), el catálogo de 21 fórmulas de ganchos (`hooks.json`), la rúbrica de 12 criterios y 100 puntos de perfil (`rubric.json`), las directrices de carruseles PDF verticales en ratio 4:5 y las reglas de triaje para bandeja de entrada y respuestas a publicaciones.
 * **[morluto/rea](https://github.com/morluto/rea)** (Reverse Engineer Anything): Por el marco metodológico y las capacidades de ingeniería inversa e inspección pasiva que inspiraron la transición hacia una arquitectura híbrida resiliente: extracción directa de la API privada Voyager Rest.li, diagnóstico pre-vuelo por CDP silencioso, mapeo de rutas oficiales de `com.linkedin.android` y decodificación binaria nativa AXML.
 * **[@Daniel Sticker (stickerdaniel)](https://github.com/stickerdaniel/linkedin-mcp-server)**: Por los conceptos preliminares de mensajería e integración inicial de MCP con LinkedIn.
@@ -354,3 +370,4 @@ Este proyecto se apoya y rinde tributo a las aportaciones técnicas y metodológ
 ## 📄 Licencia
 
 Distribuido bajo la Licencia **MIT**. Consulta el archivo [LICENSE](./LICENSE) para más detalles.
+
